@@ -1,0 +1,30 @@
+Cleaning: {'raw_rows': 7043, 'columns': 21, 'blank_totalcharges': 11, 'blank_rows_all_tenure_zero': True, 'missing_after_cleaning': 0, 'churn_rate': 0.2654}
+MonthlyCharges explained by the other features: R2 = 0.9988 (VIF ~ 865) -> dropped
+Train 5634 (churn 0.265) | Test 1409 (churn 0.265)
+Ablation: {'cv_auc_with_MonthlyCharges': 0.8464, 'cv_auc_without_MonthlyCharges': 0.846, 'test_auc_with_MonthlyCharges': 0.8409, 'test_auc_without_MonthlyCharges': 0.8425}
+Best C (plain) = 3.16 | best C (balanced) = 10
+F1-optimal threshold from CV on training data: 0.32
+
+=== TEST-SET RESULTS ===
+                                               Model  Threshold  Accuracy  Precision  Recall    F1  ROC_AUC  PR_AUC   TN  FP  FN  TP
+                  A. Baseline: always predict 'stay'       0.50     0.735      0.000   0.000 0.000    0.500   0.265 1035   0 374   0
+             B. Logistic Regression (threshold 0.50)       0.50     0.803      0.652   0.556 0.600    0.843   0.636  924 111 166 208
+C. Logistic Regression, class_weight=balanced (0.50)       0.50     0.739      0.505   0.789 0.616    0.842   0.635  746 289  79 295
+      D. Logistic Regression, tuned threshold (0.32)       0.32     0.762      0.537   0.738 0.622    0.843   0.636  797 238  98 276
+
+5-fold CV ROC-AUC (whole data, pipeline refit per fold): 0.8451 +/- 0.0133
+
+Top 12 odds ratios:
+                                 coefficient  odds_ratio
+Contract_Two year                    -1.374       0.253
+tenure                               -1.261       0.284
+InternetService_No                   -0.814       0.443
+InternetService_Fiber optic           0.795       2.216
+Contract_One year                    -0.704       0.495
+PhoneService_Yes                     -0.571       0.565
+TotalCharges                          0.540       1.716
+OnlineSecurity_Yes                   -0.427       0.653
+PaymentMethod_Electronic check        0.383       1.467
+TechSupport_Yes                      -0.376       0.686
+PaperlessBilling_Yes                  0.372       1.451
+MultipleLines_Yes                     0.285       1.330

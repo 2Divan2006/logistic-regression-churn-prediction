@@ -1,0 +1,88 @@
+{
+  "cleaning": {
+    "raw_rows": 7043,
+    "columns": 21,
+    "blank_totalcharges": 11,
+    "blank_rows_all_tenure_zero": true,
+    "missing_after_cleaning": 0,
+    "churn_rate": 0.2654
+  },
+  "split": {
+    "train": 5634,
+    "test": 1409,
+    "seed": 42,
+    "stratified": true
+  },
+  "monthlycharges_R2_from_other_features": 0.9988440136895844,
+  "ablation_monthlycharges": {
+    "cv_auc_with_MonthlyCharges": 0.8463777337301565,
+    "cv_auc_without_MonthlyCharges": 0.8460302955654775,
+    "test_auc_with_MonthlyCharges": 0.8408716319202252,
+    "test_auc_without_MonthlyCharges": 0.842540494458653
+  },
+  "best_C_plain": 3.1622776601683795,
+  "best_C_balanced": 10.0,
+  "tuned_threshold": 0.32000000000000006,
+  "cv_roc_auc_mean_std": [
+    0.84511289878519,
+    0.013315893611532643
+  ],
+  "models": [
+    {
+      "Model": "A. Baseline: always predict 'stay'",
+      "Threshold": 0.5,
+      "Accuracy": 0.7345635202271115,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0,
+      "ROC_AUC": 0.5,
+      "PR_AUC": 0.2654364797728886,
+      "TN": 1035,
+      "FP": 0,
+      "FN": 374,
+      "TP": 0
+    },
+    {
+      "Model": "B. Logistic Regression (threshold 0.50)",
+      "Threshold": 0.5,
+      "Accuracy": 0.8034066713981547,
+      "Precision": 0.6520376175548589,
+      "Recall": 0.5561497326203209,
+      "F1": 0.6002886002886003,
+      "ROC_AUC": 0.842540494458653,
+      "PR_AUC": 0.635686078956728,
+      "TN": 924,
+      "FP": 111,
+      "FN": 166,
+      "TP": 208
+    },
+    {
+      "Model": "C. Logistic Regression, class_weight=balanced (0.50)",
+      "Threshold": 0.5,
+      "Accuracy": 0.7388218594748048,
+      "Precision": 0.5051369863013698,
+      "Recall": 0.7887700534759359,
+      "F1": 0.615866388308977,
+      "ROC_AUC": 0.8419437340153453,
+      "PR_AUC": 0.63470849327784,
+      "TN": 746,
+      "FP": 289,
+      "FN": 79,
+      "TP": 295
+    },
+    {
+      "Model": "D. Logistic Regression, tuned threshold (0.32)",
+      "Threshold": 0.32,
+      "Accuracy": 0.7615330021291696,
+      "Precision": 0.5369649805447471,
+      "Recall": 0.7379679144385026,
+      "F1": 0.6216216216216216,
+      "ROC_AUC": 0.842540494458653,
+      "PR_AUC": 0.635686078956728,
+      "TN": 797,
+      "FP": 238,
+      "FN": 98,
+      "TP": 276
+    }
+  ]
+}
